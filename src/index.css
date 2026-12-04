@@ -1618,7 +1618,7 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   min-height: 0;
 }
 .scrap-fullbody {
-  z-index: 6;
+  z-index: 9;
   left: 50%;
   right: auto;
   top: -60px;
@@ -1627,7 +1627,8 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   height: auto;
   max-width: none;
   margin-left: calc(min(56vw, 720px) / -2);
-  translate: none;
+  /* Center the visible figure, accounting for the PNG's transparent side padding. */
+  translate: 3.7% 0;
 }
 .scrap-arrow-down {
   left: 14%;
