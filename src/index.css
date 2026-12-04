@@ -1258,7 +1258,12 @@ body:has(.poster-dock) button[aria-label="Chat with Ansh"] { bottom: 86px !impor
 .scrap-name-tiles span:nth-child(2) { transform: rotate(5deg) translateY(-8px); background: #f4ddd3; color: #d65782; }
 .scrap-name-tiles span:nth-child(3) { transform: rotate(-4deg) translateY(5px); background: #d5a13f; color: #a93050; }
 .scrap-name-tiles span:nth-child(4) { transform: rotate(8deg) translateY(-4px); background: #a8d3dc; color: #bc4f2d; }
-.scrap-role-line { position: absolute; z-index: 4; top: 290px; left: 6%; margin: 0; font-size: clamp(12px,1.4vw,17px); }
+.scrap-role-line { position: absolute; z-index: 8; top: 290px; left: 6%; display: flex; max-width: min(520px,48%); flex-wrap: wrap; align-items: center; gap: 7px; margin: 0; }
+.scrap-role-tag { padding: 5px 9px; border: 1px solid rgba(37,37,31,.42); border-radius: 999px; background: #fff9e5; box-shadow: 2px 3px 0 rgba(35,40,29,.13); color: #292920; font: 600 clamp(9px,.9vw,11px)/1 'DM Sans',sans-serif; letter-spacing: .015em; white-space: nowrap; }
+.scrap-role-tag:nth-of-type(2) { background: #f4ddd3; }
+.scrap-role-tag:nth-of-type(4) { background: #d9e9ce; }
+.scrap-role-tag:nth-of-type(6) { background: #fff1bd; }
+.scrap-role-divider { color: var(--scrap-red); font-size: 12px; }
 .scrap-sticker-star { position: absolute; top: -31px; left: -18px; color: #df7392; font-size: 32px; transform: rotate(-12deg); }
 .scrap-fullbody { position: absolute; z-index: 2; bottom: -77px; left: 50%; width: auto; height: min(91vw,1050px); max-width: 78vw; object-fit: contain; object-position: center bottom; translate: -50% 0; filter: drop-shadow(0 9px 2px rgba(44,38,26,.12)); pointer-events: none; }
 .scrap-age-note { position: absolute; z-index: 4; top: 315px; right: 17%; padding: 7px 11px; transform: rotate(7deg); background: #e7c45e; font: 700 9px 'DM Mono',monospace; letter-spacing: .1em; }
@@ -1449,7 +1454,8 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   .scrap-about-label { top: 35px; left: 7%; font-size: 44px; }
   .scrap-name-tiles { top: 107px; gap: 3px; }
   .scrap-name-tiles span { width: clamp(48px,16vw,76px); height: clamp(55px,18vw,85px); font-size: clamp(42px,14vw,68px); }
-  .scrap-role-line { top: 208px; left: 5%; max-width: 160px; font-size: 10px; line-height: 1.3; }
+  .scrap-role-line { top: 208px; left: 5%; max-width: 190px; gap: 5px; font-size: 10px; line-height: 1.3; }
+  .scrap-role-tag { padding: 4px 7px; font-size: 8px; }
   .scrap-sticker-star { top: -24px; font-size: 24px; }
   .scrap-fullbody { height: min(156vw,750px); max-width: 120vw; bottom: -50px; }
   .scrap-age-note { top: 244px; right: 4%; font-size: 7px; }

@@ -31,7 +31,14 @@ const HeroSection = () => {
         <div className="scrap-name-tiles" aria-label="Ansh Malviya">
           <span>A</span><span>N</span><span>S</span><span>H</span>
         </div>
-        <p className="scrap-role-line"><span className="scrap-sticker-star" aria-hidden="true">✳</span> Entrepreneur · Athlete · Building in public</p>
+        <p className="scrap-role-line">
+          <span className="scrap-sticker-star" aria-hidden="true">✳</span>
+          <span className="scrap-role-tag">Entrepreneur</span>
+          <span className="scrap-role-divider" aria-hidden="true">·</span>
+          <span className="scrap-role-tag">Athlete</span>
+          <span className="scrap-role-divider" aria-hidden="true">·</span>
+          <span className="scrap-role-tag">Building in public</span>
+        </p>
 
         <img className="scrap-fullbody" src={fullBodyCutout} alt="Ansh Malviya, standing in a black jacket and taupe trousers" />
 
