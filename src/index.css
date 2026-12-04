@@ -1628,7 +1628,7 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   max-width: none;
   margin-left: calc(min(56vw, 720px) / -2);
   /* Center the visible figure, accounting for the PNG's transparent side padding. */
-  translate: 3.7% 0;
+  translate: 2.5% 0;
 }
 .scrap-arrow-down {
   left: 14%;
@@ -1659,6 +1659,50 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
     width: 50px;
     height: 62px;
   }
+}
+
+/* Keep the red star centered under the visible cutout instead of drifting to the side. */
+.scrap-star-sticker {
+  left: calc(50% + min(1.4vw, 18px));
+  right: auto;
+  bottom: -35px;
+  transform: translateX(-50%) rotate(9deg);
+}
+
+@media (max-width: 620px) {
+  .scrap-star-sticker {
+    left: calc(50% + min(2.7vw, 16px));
+    bottom: -25px;
+  }
+}
+
+@media (max-width: 370px) {
+  .scrap-star-sticker { bottom: -16px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .scrap-star-sticker {
+    left: calc(50% + min(1.2vw, 11px));
+    bottom: -18px;
+  }
+}
+
+/* Hold the AM badge just above the connect button at each viewport size. */
+.scrap-ball {
+  top: auto;
+  bottom: 170px;
+}
+
+@media (max-width: 620px) {
+  .scrap-ball { bottom: 130px; }
+}
+
+@media (max-width: 370px) {
+  .scrap-ball { bottom: 90px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .scrap-ball { bottom: 116px; }
 }
 
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
