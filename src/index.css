@@ -1594,3 +1594,59 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   .scrap-scroll-cue, .scrap-hero-index { bottom: 13px; }
   .scrap-tape-hero { right: 13%; bottom: -3px; width: 65px; height: 17px; }
 }
+
+/* Keep the complete opening composition inside the first viewport. */
+.scrap-hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: min(100vh, 680px);
+  min-height: min(100svh, 680px);
+}
+.scrap-hero-board {
+  height: calc(100vh - 78px);
+  height: calc(100svh - 78px);
+  min-height: 0;
+}
+.scrap-fullbody {
+  bottom: 0;
+  height: min(78vh, 780px);
+  height: min(78svh, 780px);
+}
+
+@media (max-width: 620px) {
+  .scrap-hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: min(100vh, 620px);
+    min-height: min(100svh, 620px);
+  }
+  .scrap-hero-board {
+    height: calc(100vh - 62px);
+    height: calc(100svh - 62px);
+    min-height: 0;
+  }
+  .scrap-fullbody {
+    bottom: 0;
+    height: min(74vh, calc(100vh - 82px));
+    height: min(74svh, calc(100svh - 82px));
+  }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .scrap-hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: min(100vh, 480px);
+    min-height: min(100svh, 480px);
+  }
+  .scrap-hero-board {
+    height: calc(100vh - 54px);
+    height: calc(100svh - 54px);
+    min-height: 0;
+  }
+  .scrap-fullbody {
+    bottom: 0;
+    height: min(72vh, calc(100vh - 78px));
+    height: min(72svh, calc(100svh - 78px));
+  }
+}
