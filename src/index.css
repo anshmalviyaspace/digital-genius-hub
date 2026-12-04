@@ -1608,9 +1608,18 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   min-height: 0;
 }
 .scrap-fullbody {
+  left: 50%;
+  right: auto;
+  width: min(44vw, 520px, 44svh);
   bottom: 0;
-  height: min(78vh, 780px);
-  height: min(78svh, 780px);
+  height: auto;
+  max-width: none;
+  margin-left: calc(min(44vw, 520px, 44svh) / -2);
+  translate: none;
+}
+.scrap-arrow-down {
+  left: 14%;
+  width: min(7vw, 86px);
 }
 
 @media (max-width: 620px) {
@@ -1626,9 +1635,16 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
     min-height: 0;
   }
   .scrap-fullbody {
+    width: min(64vw, 390px, 41svh);
     bottom: 0;
-    height: min(74vh, calc(100vh - 82px));
-    height: min(74svh, calc(100svh - 82px));
+    height: auto;
+    max-width: none;
+    margin-left: calc(min(64vw, 390px, 41svh) / -2);
+  }
+  .scrap-arrow-down {
+    left: 3%;
+    width: 50px;
+    height: 62px;
   }
 }
 
@@ -1645,8 +1661,15 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
     min-height: 0;
   }
   .scrap-fullbody {
+    width: min(44vw, 280px, 40svh);
     bottom: 0;
-    height: min(72vh, calc(100vh - 78px));
-    height: min(72svh, calc(100svh - 78px));
+    height: auto;
+    max-width: none;
+    margin-left: calc(min(44vw, 280px, 40svh) / -2);
+  }
+  .scrap-arrow-down {
+    left: 8%;
+    width: 48px;
+    height: 54px;
   }
 }
