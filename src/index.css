@@ -1610,11 +1610,12 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
 .scrap-fullbody {
   left: 50%;
   right: auto;
-  width: min(44vw, 520px, 44svh);
-  bottom: 0;
+  top: 0;
+  bottom: auto;
+  width: min(48vw, 650px);
   height: auto;
   max-width: none;
-  margin-left: calc(min(44vw, 520px, 44svh) / -2);
+  margin-left: calc(min(48vw, 650px) / -2);
   translate: none;
 }
 .scrap-arrow-down {
@@ -1635,11 +1636,11 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
     min-height: 0;
   }
   .scrap-fullbody {
-    width: min(64vw, 390px, 41svh);
-    bottom: 0;
+    top: 100px;
+    width: min(98vw, 650px, 72svh);
     height: auto;
     max-width: none;
-    margin-left: calc(min(64vw, 390px, 41svh) / -2);
+    margin-left: calc(min(98vw, 650px, 72svh) / -2);
   }
   .scrap-arrow-down {
     left: 3%;
@@ -1661,11 +1662,11 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
     min-height: 0;
   }
   .scrap-fullbody {
-    width: min(44vw, 280px, 40svh);
-    bottom: 0;
+    top: 0;
+    width: min(58vw, 360px, 70svh);
     height: auto;
     max-width: none;
-    margin-left: calc(min(44vw, 280px, 40svh) / -2);
+    margin-left: calc(min(58vw, 360px, 70svh) / -2);
   }
   .scrap-arrow-down {
     left: 8%;
