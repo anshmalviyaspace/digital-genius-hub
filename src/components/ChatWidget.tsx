@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, RotateCcw } from "lucide-react";
+import { createClient } from "@supabase/supabase-js";
 import anshAvatar from "@/assets/ansh-hero.png";
-import { supabase } from "@/integrations/supabase/client";
+
+// The chat function lives in the connected Supabase project. Keep it separate
+// from the site's original client, which also serves the newsletter integration.
+const chatSupabaseUrl = import.meta.env.VITE_CHAT_SUPABASE_URL ?? "";
+const chatSupabaseAnonKey = import.meta.env.VITE_CHAT_SUPABASE_ANON_KEY ?? "";
+const chatSupabase = chatSupabaseUrl && chatSupabaseAnonKey
+  ? createClient(chatSupabaseUrl, chatSupabaseAnonKey)
+  : null;
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SESSION_KEY = "lyzr_session_id";
+const WELCOME_MESSAGE = "alright.. it's Ansh. what's on your mind?";
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: "alright.. it's Ansh. what's on your mind?" },
+    { role: "assistant", content: WELCOME_MESSAGE },
   ]);
   const [sessionId, setSessionId] = useState<string>("");
   const [kbOffset, setKbOffset] = useState(0);
@@ -87,9 +96,9 @@ export default function ChatWidget() {
     setMessages((m) => [...m, { role: "user", content: text }]);
     setLoading(true);
     try {
-      if (!supabase) throw new Error("Chat service is not configured");
+      if (!chatSupabase) throw new Error("Chat service is not configured");
 
-      const { data, error } = await supabase.functions.invoke("lyzr-chat", {
+      const { data, error } = await chatSupabase.functions.invoke("lyzr-chat", {
         body: { message: text, session_id: sessionId || undefined },
       });
 
@@ -111,6 +120,14 @@ export default function ChatWidget() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const startNewChat = () => {
+    if (loading) return;
+    localStorage.removeItem(SESSION_KEY);
+    setSessionId("");
+    setMessages([{ role: "assistant", content: WELCOME_MESSAGE }]);
+    setInput("");
   };
 
   return (
@@ -188,13 +205,24 @@ export default function ChatWidget() {
                   </div>
                 </div>
               </div>
-              <button
-                onClick={() => setOpen(false)}
-                className="sm:hidden h-9 w-9 rounded-full bg-muted/60 flex items-center justify-center text-foreground/70 hover:text-foreground transition-colors"
-                aria-label="Close chat"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={startNewChat}
+                  disabled={loading}
+                  className="h-9 w-9 rounded-full bg-muted/60 flex items-center justify-center text-foreground/70 hover:text-foreground transition-colors disabled:opacity-40"
+                  aria-label="Start a new chat"
+                  title="Start a new chat"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => setOpen(false)}
+                  className="sm:hidden h-9 w-9 rounded-full bg-muted/60 flex items-center justify-center text-foreground/70 hover:text-foreground transition-colors"
+                  aria-label="Close chat"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             <div
