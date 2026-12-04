@@ -1612,6 +1612,7 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   min-height: 0;
 }
 .scrap-fullbody {
+  z-index: 6;
   left: 50%;
   right: auto;
   top: -60px;
