@@ -45,6 +45,7 @@ export default function ChatWidget() {
 
     const scrollY = window.scrollY;
     const body = document.body;
+    body.classList.add("chat-open");
     const prev = {
       position: body.style.position,
       top: body.style.top,
@@ -74,6 +75,7 @@ export default function ChatWidget() {
     return () => {
       vv?.removeEventListener("resize", onResize);
       vv?.removeEventListener("scroll", onResize);
+      body.classList.remove("chat-open");
       Object.assign(body.style, prev);
       window.scrollTo(0, scrollY);
       setKbOffset(0);
