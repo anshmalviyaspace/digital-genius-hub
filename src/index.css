@@ -1417,7 +1417,7 @@ body:has(.poster-dock) button[aria-label="Chat with Ansh"] { bottom: 86px !impor
 body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !important; bottom: 84px !important; border: 1px solid #181916 !important; background: #fff9e7 !important; color: #181916 !important; box-shadow: 2px 4px 0 rgba(24,25,22,.2) !important; }
 
 @media (max-width: 640px) {
-  body.chat-open .scrap-topbar { visibility: hidden; }
+  body.chat-open .scrap-dock { visibility: hidden; }
 }
 
 @media (max-width: 850px) {
