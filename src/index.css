@@ -1623,10 +1623,10 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   right: auto;
   top: -60px;
   bottom: auto;
-  width: min(56vw, 720px);
+  width: min(56vw, 720px, calc(82.5svh - 15px));
   height: auto;
   max-width: none;
-  margin-left: calc(min(56vw, 720px) / -2);
+  margin-left: calc(min(56vw, 720px, calc(82.5svh - 15px)) / -2);
   /* Center the visible figure, accounting for the PNG's transparent side padding. */
   translate: 2.5% 0;
 }
@@ -1691,18 +1691,33 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
 .scrap-ball {
   top: auto;
   bottom: 170px;
+  display: block;
+  width: clamp(108px, 9vw, 128px);
+  height: auto;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .14);
+  object-fit: contain;
 }
 
 @media (max-width: 620px) {
-  .scrap-ball { bottom: 130px; }
+  .scrap-ball { bottom: 130px; width: 94px; border-radius: 16px; }
 }
 
 @media (max-width: 370px) {
-  .scrap-ball { bottom: 90px; }
+  .scrap-ball { bottom: 90px; width: 84px; border-radius: 14px; }
 }
 
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
-  .scrap-ball { bottom: 116px; }
+  .scrap-ball { bottom: 116px; width: 92px; border-radius: 16px; }
+}
+
+@media (min-width: 851px) {
+  .scrap-ball {
+    left: -1%;
+    width: clamp(88px, 7vw, 102px);
+  }
 }
 
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
@@ -1719,10 +1734,10 @@ body:has(.scrap-dock) button[aria-label="Chat with Ansh"] { right: 18px !importa
   }
   .scrap-fullbody {
     top: -35px;
-    width: min(65vw, 430px, 80svh);
+    width: min(65vw, 430px, 80svh, calc(82.5svh - 16px));
     height: auto;
     max-width: none;
-    margin-left: calc(min(65vw, 430px, 80svh) / -2);
+    margin-left: calc(min(65vw, 430px, 80svh, calc(82.5svh - 16px)) / -2);
   }
   .scrap-arrow-down {
     left: 8%;

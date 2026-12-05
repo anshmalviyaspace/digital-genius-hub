@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import fullBodyCutout from "@/assets/ansh-fullbody-cutout.png";
+import buildYoungLogo from "@/assets/buildyoung_logo.png";
 import logoImg from "@/assets/logo.png";
 import { shouldDisableAnimations } from "@/lib/utils";
 
@@ -60,7 +61,7 @@ const HeroSection = () => {
         <svg className="scrap-arrow scrap-arrow-down" viewBox="0 0 140 110" aria-hidden="true"><path d="M8 12 C48 18 95 44 118 83" /><path d="M88 76 L120 88 L122 54" /></svg>
         <span className="scrap-note scrap-note-one">Building things<br />that keep growing.</span>
         <span className="scrap-note scrap-note-two">Ideas → systems → momentum</span>
-        <span className="scrap-ball" aria-hidden="true">AM</span>
+        <img className="scrap-ball" src={buildYoungLogo} alt="AM Build Young — Gen Z Founder Dispatch" />
         <span className="scrap-star-sticker" aria-hidden="true">✶</span>
         <a className="scrap-hero-contact" href="mailto:anshmalviya010@gmail.com"><Mail aria-hidden="true" /> Let&apos;s connect <ArrowUpRight aria-hidden="true" /></a>
         <a className="scrap-scroll-cue" href="#projects"><span>SCROLL TO EXPLORE</span><ArrowDown aria-hidden="true" /></a>
